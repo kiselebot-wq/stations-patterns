@@ -27,4 +27,10 @@ class ReportPrinterTest {
     void unknownFormat() {
         assertThrows(IllegalArgumentException.class, () -> new ReportPrinter().print(stations, "pdf"));
     }
+
+    @Test
+    void xmlFormat() {
+        assertEquals("<stations>\n<station name=\"Речица\" type=\"FREIGHT\" tracks=\"8\" />\n</stations>\n",
+                new ReportPrinter().print(stations, "xml"));
+    }
 }
